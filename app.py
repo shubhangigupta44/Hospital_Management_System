@@ -7,7 +7,7 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 
 def create_app():
     app = Flask(__name__)
-    app.config["SECRET_KEY"] = "hms-dev-secret-key"
+    app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "hms-dev-secret-key")
     app.config["SQLALCHEMY_DATABASE_URI"] = f"sqlite:///{os.path.join(BASE_DIR, 'hospital.db')}"
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
     app.config["LAB_REPORTS_DIR"] = os.path.join(BASE_DIR, "storage", "lab_reports")
